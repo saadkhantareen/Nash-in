@@ -71,8 +71,14 @@ export default function Home() {
             <a className="text-sm font-medium text-slate-300 hover:text-white transition-colors" href="#contact">
               Contact
             </a>
+            <Link 
+              href="/sign-in" 
+              className="text-sm font-medium text-slate-300 hover:text-white transition-colors"
+            >
+              Sign In
+            </Link>
             <Button className="bg-gradient-to-r from-violet-600 to-cyan-600 hover:from-violet-700 hover:to-cyan-700 text-white border-0">
-              <Link href="/dashboard">Get Started</Link>
+              <Link href="/sign-up">Get Started</Link>
             </Button>
           </nav>
         </div>
@@ -102,8 +108,10 @@ export default function Home() {
                 </div>
                 <div className="flex flex-col sm:flex-row gap-4">
                   <Button className="h-12 px-8 text-base bg-gradient-to-r from-violet-600 to-cyan-600 hover:from-violet-700 hover:to-cyan-700 text-white border-0 shadow-lg shadow-violet-500/25">
-                    Start Free Trial
-                    <ArrowRightIcon className="ml-2 h-4 w-4" />
+                    <Link href="/sign-up">
+                      Start Free Trial
+                      <ArrowRightIcon className="ml-2 h-4 w-4" />
+                    </Link>
                   </Button>
                   <Button className="h-12 px-8 text-base bg-slate-800 hover:bg-slate-700 text-white border border-slate-700">
                     Watch Demo

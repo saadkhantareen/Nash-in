@@ -4,6 +4,9 @@ import "./globals.css";
 import {
   ClerkProvider
 } from '@clerk/nextjs'
+import { ThemeProvider } from "./providers/theme-provider";
+import { Toaster } from "sonner";
+
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -18,9 +21,36 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider>
+    <ClerkProvider
+      publishableKey={process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY}
+      signInUrl="/sign-in"
+      signUpUrl="/sign-up"
+      afterSignInUrl="/protected"
+      afterSignUpUrl="/protected"
+    >
     <html lang="en">
-      <body className={inter.className}>{children}</body>
+      <body
+      suppressHydrationWarning
+      className={inter.className}
+      >
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          disableTransitionOnChange>
+        {children}
+        <Toaster
+          position="top-right"
+          richColors
+          closeButton
+          toastOptions={{
+            className: "bg-white dark:bg-slate-800",
+            style: {
+              color: "black",
+              fontSize: "16px",
+            },
+          }}></Toaster>
+        </ThemeProvider>
+        </body>
     </html>
     </ClerkProvider>
   );
